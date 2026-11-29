@@ -43,6 +43,17 @@ announcement carries the corrected figure C caption.
 
 ## Single next action
 
+**Season 2 announced on 29 November 2026**, on Jack's word in the session: "you may as well edit the website
+and update the website as well, to sort of announce season 2". Changed in this commit: the lab's front page
+(`lab/index.html`) has a Season 2 card above the Season 1 card ("Can I build a watch's heart sensors from
+scratch?", in the words of the reel he filmed that day, with a public-domain photograph of an ESP32 development
+board, `lab/assets/s2-card-esp32-devboard.webp`, credited); the Season 1 card says "Written up", replaces the
+sentence about preparing the surgical comparison and links to the Week 6 article; the home page's lab card and
+its three status lines say Season 2 is starting; the sitemap's dates for `/` and `/lab/`. Nothing is measured
+yet and the card says so. Still open, for Jack: the project page (`lab/ecgfounder/`) does not link to the Week 6
+article and still describes the surgical comparison as being prepared. The live check of this change is recorded
+in the lab repository (`runs/gate-week-content/`).
+
 No website implementation is queued. Week 6, the season write-up, was published on 22 November 2026
 on Jack's word in the session ("Yeah, publish the page also."): `lab/season-1-week-6.html` ("One person
 in their bedroom", his approved article with the one sentence about the journal submission), with
