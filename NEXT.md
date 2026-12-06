@@ -65,8 +65,21 @@ script (the same two scripts as the week pages already live); the download butto
 focus ring; every local link and both downloads answer; the outside links answer, except Wikimedia Commons (429)
 and LinkedIn (999), which refuse automated requests and are unchanged. Not checked: that mail to
 hello@jco.ventures still arrives. **Next for this page:** once he has posted the reel, its own link in place of
-the link to his Instagram profile (a small change that needs his word to push); and whatever the live check
-after this push records below.
+the link to his Instagram profile (a small change that needs his word to push). Until then the page's "Watch on
+Instagram" button opens his profile, not the reel.
+
+**Live, and checked on the live domain, on 6 December 2026 (Melbourne time).** Commit `f106c6c` was pushed to
+`main` at 22:00. Pages run 47641482053 failed twice inside GitHub's own deploy step ("Deployment failed, try again
+later", then "Fetching artifact metadata failed" when only the failed job was run again) while GitHub's status
+page showed every system operational; run again whole, it passed on its third attempt at 22:02. Checked after
+that, on `jco.ventures`: the new page, the lab's front page, the home page, the sitemap, the four pictures, the
+share picture and both downloads answer 200, at their plain addresses as well as past the cache; the two downloads
+are byte for byte the fact-checked files (sha256 beginning `a5a578d7fcd3ffb4` for the guide and `2337323a03c3d388`
+for the code); the lab's front page says "Week 1 published" and links the guide, and the home page's latest line
+names the week; `/NEXT.md` answers 404; opened in a browser at 375 px the live page has no sideways scroll and its
+first picture loads (a picture of it is in the lab's data folder,
+`content/2026-12-season2-week1/site-week-1-2026-12-06/screens-final/`). Not yet done by a person: Jack opening
+the page and a download on his own phone. This paragraph is the only change in the commit that records it.
 
 **Season 2 announced on 29 November 2026**, on Jack's word in the session: "you may as well edit the website
 and update the website as well, to sort of announce season 2". Changed in this commit: the lab's front page
