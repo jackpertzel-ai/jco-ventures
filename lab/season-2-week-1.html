@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3ede2">
+<title>How to build an ECG at home — Pertzel Lab</title>
+<meta name="description" content="Week 1 of Season 2 of Pertzel Lab. I built an ECG at home from a heart-rate sensor, two resistors and an ESP32 board, and got my own heartbeat on screen: the parts, the six steps, the mains hum, what I got on one run, and a step-by-step guide to download.">
+<meta property="og:title" content="How to build an ECG at home">
+<meta property="og:description" content="A heart-rate sensor, two resistors, an ESP32 board and three pads: the build, step by step, and what I got on one run.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="og:url" content="https://jco.ventures/lab/season-2-week-1.html">
+<meta property="og:image" content="https://jco.ventures/lab/assets/s2-w1-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A monitor showing a heartbeat trace on the viewer built this week. One run, on myself.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jco.ventures/lab/assets/s2-w1-og.jpg">
+<link rel="canonical" href="https://jco.ventures/lab/season-2-week-1.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312161b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-style='italic' font-size='15' fill='%23ffb454' text-anchor='middle'%3EJ%26Co%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+
+<link rel="stylesheet" href="../assets/lab-reader.css">
+<link rel="stylesheet" href="/assets/mobile-navigation.css">
+<style>.still-figure img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;background:#fbf7f2;border:1px solid rgba(25,32,42,.12)}.still-figure .figure-tools{justify-content:center}.prose-list li{font-size:18px;line-height:1.75;margin:0 0 10px}@media(max-width:760px){.prose-list li{font-size:17px}}</style>
+<script src="/assets/mobile-navigation.js" defer></script>
+</head>
+<body class="lab-reader"><a class="skip-link" href="#main-content">Skip to content</a><div class="masthead-strip">
+    <div class="masthead-inner wrap micro">
+      <span>Pertzel Lab · Jack&#x27;s research practice within J &amp; Co</span>
+      <span>Season 2 · December 2026 to January 2027</span>
+    </div>
+  </div>
+<header class="site-header" data-site-path="/lab/season-2-week-1.html">
+
+<nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="../">J<em>&amp;</em>Co Ventures</a>
+      <div class="nav-links">
+        <a href="../#work">Work</a>
+        <a href="./" aria-current="true">Lab</a>
+        <a href="../#services">Services</a>
+        <a href="../#thinking">Thinking</a>
+        <a href="../#about">About</a>
+      </div>
+      <a class="nav-cta" href="https://www.instagram.com/j_co_adventures">Follow the build ↗</a>
+
+<div class="mobile-actions">
+<a class="mobile-lab-link" href="/lab/" aria-current="true">Lab</a>
+<details class="site-menu">
+<summary aria-controls="site-menu-panel"><span class="menu-closed-label">Menu</span><span class="menu-open-label">Close</span><span class="menu-icon" aria-hidden="true"></span></summary>
+<div class="site-menu-panel" id="site-menu-panel"><div class="site-menu-inner wrap">
+<div class="site-menu-heading"><span class="site-menu-kicker">Explore J&amp;Co</span><span class="site-menu-location">Season 2 · Week 1</span></div>
+<nav class="site-menu-links" aria-label="Mobile site navigation"><a href="/#work" data-section="work"><span>Our work</span><span aria-hidden="true">→</span></a><a href="/lab/" aria-current="true"><span>Lab</span><span aria-hidden="true">→</span></a><a href="/#services" data-section="services"><span>Services</span><span aria-hidden="true">→</span></a><a href="/#thinking" data-section="thinking"><span>Our thinking</span><span aria-hidden="true">→</span></a><a href="/#about" data-section="about"><span>About</span><span aria-hidden="true">→</span></a><a href="/#contact" data-section="contact"><span>Contact</span><span aria-hidden="true">→</span></a></nav>
+<div class="site-menu-research"><span class="site-menu-kicker">Current research · ECGFounder</span><nav class="site-menu-links" aria-label="Research shortcuts"><a href="/lab/ecgfounder/"><span>ECGFounder project</span><span aria-hidden="true">→</span></a><a href="/lab/ecgfounder/journal/"><span>Weekly journal</span><span aria-hidden="true">→</span></a><a href="https://arxiv.org/html/2410.04133v4"><span>Original paper</span><span aria-hidden="true">↗</span></a></nav></div>
+<a class="site-menu-contact" href="mailto:hello@jco.ventures?subject=Project%20conversation%20with%20J%20%26%20Co"><span>Discuss a project</span><span aria-hidden="true">↗</span></a>
+</div></div></details></div>
+</nav>
+
+</header>
+<main id="main-content"><div class="wrap">
+<nav class="lab-post-context" aria-label="Research navigation"><a href="/lab/">Lab</a><span aria-hidden="true">/</span><a href="/lab/#season-2">Season 2</a><span aria-hidden="true">/</span><span aria-current="page">Week 1</span></nav>
+<header class="reader-hero">
+<p class="eyebrow"><strong>Pertzel Lab</strong> · Season 2 · Week 1
+</p>
+<h1>How to build an ECG at home
+</h1>
+<p class="intro">This week I built a small board that picks up my heartbeat through three stick-on pads and draws it on a web page.
+</p>
+<p class="byline"><span>Jack Pertzel</span><time datetime="2026-12-06">6 December 2026</time><span>About 4 minutes</span>
+</p>
+<aside class="paper-source" aria-label="This week's reel"><div><span class="micro">Watch the build</span><strong>This week’s reel · How to build an ECG at home</strong>
+<p>The same build in about a minute, with my bench shots.
+</p></div><div class="source-actions"><a class="read-paper" href="https://www.instagram.com/j_co_adventures">Watch on Instagram ↗</a></div>
+</aside>
+<aside class="paper-source" aria-label="The how-to guide"><div><span class="micro">Build it yourself</span><strong>The step-by-step guide · PDF, 14 pages</strong>
+<p>The parts, the wiring, every step and the code. Free to download. A learning build, not a medical device.
+</p></div><div class="source-actions"><a class="read-paper" href="assets/how-to-build-an-ecg-at-home.pdf" download>Download the guide ↓</a></div>
+</aside>
+</header>
+<nav class="reader-jump" aria-label="On this page"><a href="#built">What I built</a><a href="#parts">What you need</a><a href="#steps">The six steps</a><a href="#guide">The guide</a><a href="#hum">The catch</a><a href="#result">What I got</a><a href="#next">Next week</a><a href="#record">The record</a>
+</nav>
+<section class="read-section" id="built"><div class="section-intro"><div class="section-label"><b>01</b>What I built</div><div class="reading">
+<h2>An ECG, built at home
+</h2>
+<p>Season 2 of Pertzel Lab is about building the heart sensors a watch uses, from parts. Build 1 is an ECG: a recording of the heart’s electrical activity.
+</p>
+<p>The signal runs along a chain of five things: three pads, a heart-rate sensor, two resistors, an ESP32-S3 board, and a viewer, which is a web page the board serves over its own Wi-Fi.
+</p>
+<figure class="reader-figure still-figure" id="figure-1"><span class="micro">Figure 1 · What I got</span>
+<img src="assets/s2-w1-trace.jpg" alt="A monitor showing the viewer’s live monitor: a green heartbeat trace with repeating sharp peaks, and an estimated heart rate beside it" width="1100" height="926" loading="lazy" decoding="async">
+<p class="figure-lede">My own heartbeat on the viewer’s live monitor.</p>
+<figcaption>My own trace: one run, on myself, on 6 December 2026. The number beside the trace is the viewer’s own estimate. It has not been checked against another device.</figcaption><div class="figure-tools"><a href="assets/s2-w1-trace.jpg">Open figure at full size ↗</a></div>
+</figure>
+</div></div>
+</section>
+<section class="read-section" id="parts"><div class="section-intro"><div class="section-label"><b>02</b>What you need</div><div class="reading">
+<h2>The parts
+</h2>
+<ul class="prose-list">
+<li>A Gravity heart-rate sensor (DFRobot SEN0213) with its three pads and lead.</li>
+<li>An ESP32-S3 board.</li>
+<li>Two resistors: 4.7 kΩ and 10 kΩ.</li>
+<li>A breadboard and a few jumper wires.</li>
+<li>A digital multimeter, for the voltage checks.</li>
+<li>A USB data cable and a computer with Wi-Fi and a browser.</li>
+<li>A USB power bank, for when the pads are on.</li>
+</ul>
+<figure class="reader-figure still-figure" id="figure-2"><span class="micro">Figure 2 · The sensor</span>
+<img src="assets/s2-w1-sensor.jpg" alt="A small red and black circuit board held between fingers, with a white plug in its socket and its lights on" width="760" height="760" loading="lazy" decoding="async">
+<p class="figure-lede">The Gravity heart-rate sensor.</p>
+<figcaption>From my bench footage of 6 December 2026. The white plug is the pad lead in the sensor’s jack. Its maker’s own note: not a medical device.</figcaption><div class="figure-tools"><a href="assets/s2-w1-sensor.jpg">Open figure at full size ↗</a></div>
+</figure>
+</div></div>
+</section>
+<section class="read-section" id="steps"><div class="section-intro"><div class="section-label"><b>03</b>The six steps</div><div class="reading">
+<h2>How it goes together
+</h2>
+<ol class="prose-list">
+<li><strong>Connect the sensor.</strong> Its maker describes it as measuring the heart’s electrical activity.</li>
+<li><strong>Add a voltage divider.</strong> Two resistors, 4.7 kΩ and 10 kΩ. They scale the sensor’s output down from 3.3 V to about 2.2 V so it fits the board’s input.</li>
+<li><strong>Wire it to the ESP32.</strong> The signal goes into pin GPIO4, and the board reads it 200 times a second.</li>
+<li><strong>Upload the code.</strong> Uploaded from my computer, then checked.</li>
+<li><strong>Make a viewer.</strong> A web page the board serves over its own Wi-Fi.</li>
+<li><strong>Put the pads on</strong>, with the board unplugged from the computer and running from a USB power bank that is not charging. Three pads: two sense, one is a reference.</li>
+</ol>
+<p>All done with Codex or Claude Code.
+</p>
+<figure class="reader-figure still-figure" id="figure-3"><span class="micro">Figure 3 · The wiring</span>
+<img src="assets/s2-w1-wiring.jpg" alt="A breadboard seen from above with an ESP32-S3 board on the left, two resistors on the right and jumper wires between them" width="1100" height="619" loading="lazy" decoding="async">
+<p class="figure-lede">The board, the two resistors and the jumper wires on the breadboard.</p>
+<figcaption>From my bench footage of 6 December 2026.</figcaption><div class="figure-tools"><a href="assets/s2-w1-wiring.jpg">Open figure at full size ↗</a></div>
+</figure>
+</div></div>
+</section>
+<section class="read-section" id="guide"><div class="section-intro"><div class="section-label"><b>04</b>The guide</div><div class="reading">
+<h2>Build it yourself
+</h2>
+<p>The whole build is written out one step at a time in a 14-page guide: the parts, the wiring with a diagram, each check with what you should see, and the code. You can read it, or give it to an AI assistant such as Claude or ChatGPT and ask it to coach you through the build.
+</p>
+<ul class="source-list">
+<li><a href="assets/how-to-build-an-ecg-at-home.pdf" download>Download the guide: How to build an ECG at home (PDF, 14 pages, 1.0 MB)</a>
+</li>
+<li><a href="assets/pertzel-ecg-bench.zip" download>Download the code: the viewer firmware, the first sketch and the guide as text (ZIP, 0.8 MB)</a>
+</li>
+</ul>
+<p>Read the guide’s “Read this first” before you build. Its main rule: the pads never touch your skin while the board is plugged into a computer, a wall charger or anything else fed from the wall.
+</p>
+<p class="small">The guide says what has been checked and what has not. The bench tests in my notes up to 4 December were done with the pads off and the board on USB. Nobody has run the pads-on part from a power bank yet, me included, and a check of the pads’ electrical safety on the finished build is still outstanding. Only my own board has been tried. The code is free to use under the MIT licence; the guide and its pictures stay mine. A learning build. Not a medical device.
+</p>
+</div></div>
+</section>
+<section class="read-section" id="hum"><div class="section-intro"><div class="section-label"><b>05</b>The catch</div><div class="reading">
+<h2>Mains hum
+</h2>
+<p>Mains power here alternates 50 times a second, and that hum gets into the trace. On my run, the viewer’s own signal-quality line read “50 Hz interference”.
+</p>
+<p>So the viewer has a line filter, set to 50 Hz. The picture of the hum in the reel is a simulation, and it says so on screen.
+</p>
+</div></div>
+</section>
+<section class="read-section" id="result"><div class="section-intro"><div class="section-label"><b>06</b>What I got</div><div class="reading">
+<h2>One run, on myself
+</h2>
+<p>About 66 beats a minute, by the viewer’s own estimate, on one run. It has not been checked against another device yet.
+</p>
+<p>Here it ran off my computer. For yours, use a USB power bank that is not charging: once the pads are on, that is the only thing the board is plugged into.
+</p>
+<figure class="reader-figure still-figure" id="figure-4"><span class="micro">Figure 4 · The pads</span>
+<img src="assets/s2-w1-pads.jpg" alt="Three round stick-on pads on a desk, each with a lead: yellow, red and green" width="1000" height="772" loading="lazy" decoding="async">
+<p class="figure-lede">The three pads and their leads.</p>
+<figcaption>From my bench footage of 6 December 2026.</figcaption><div class="figure-tools"><a href="assets/s2-w1-pads.jpg">Open figure at full size ↗</a></div>
+</figure>
+<p class="small">A learning build. Not a medical device. Nothing here is health advice.
+</p>
+</div></div>
+</section>
+<section class="read-section" id="next"><div class="section-intro"><div class="section-label"><b>07</b>Next week</div><div class="reading">
+<h2>A watch’s optical sensor
+</h2>
+<p>Next week I’m building an optical heart sensor, like the one in a watch: green lights and a light sensor. Then I’ll compare it with this, side by side.
+</p>
+</div></div>
+</section>
+<section class="read-section" id="record"><div class="section-intro"><div class="section-label"><b>08</b>The record</div><div class="reading">
+<h2>Where the facts come from
+</h2>
+<ul class="source-list">
+<li><a href="https://wiki.dfrobot.com/sen0213/">DFRobot · Gravity: Analog Heart Rate Monitor Sensor, SEN0213</a>
+</li>
+<li><a href="https://physionet.org/content/bidmc/1.0.0/">PhysioNet · BIDMC PPG and Respiration Dataset v1.0.0 (the code’s replay example; Open Data Commons Attribution License v1.0)</a>
+</li>
+<li><a href="https://support.apple.com/en-au/120277">Apple Support · Monitor your heart rate with Apple Watch</a>
+</li>
+<li><a href="https://www.aemc.gov.au/sites/default/files/2023-04/REL0084%20Information%20sheet%20-%20final%20determination.pdf">AEMC Reliability Panel · Frequency operating standard, information sheet</a>
+</li>
+</ul>
+<p class="small">The sizes, the pin and the reading rate are from my own build notes. The heart-rate number is from my own screen on one run.
+</p>
+</div></div>
+</section><nav class="week-navigation" aria-label="Week navigation">
+  <div class="week-nav-item week-nav-boundary"><span class="week-nav-label">Season 2</span><strong>First week</strong><span>Season 2 starts here.</span></div>
+  <a class="week-nav-item week-nav-journal" href="/lab/#season-2"><span class="week-nav-label">The lab</span><strong>Back to Season 2</strong></a>
+  <div class="week-nav-item week-nav-boundary"><span class="week-nav-label">The record so far</span><strong>Latest published week</strong><span>The next entry will appear here when published.</span></div>
+</nav><div class="article-end"><a href="/lab/">All research projects →</a><a href="mailto:hello@jco.ventures?subject=Pertzel%20Lab%20Season%202%20Week%201">Write to the lab →</a></div></div>
+</main><footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid" aria-label="J and Co Ventures company details">
+        <div class="footer-cell"><span class="k">Entity</span><span class="v">J &amp; Co Ventures Pty Ltd</span></div>
+        <div class="footer-cell"><span class="k">Founded</span><span class="v">Melbourne, Australia</span></div>
+        <div class="footer-cell"><span class="k">Scope</span><span class="v">Global in scope</span></div>
+        <div class="footer-cell"><span class="k">Focus</span><span class="v">Science · Technology</span></div>
+      </div>
+
+<p class="footer-note">Independent science and technology company · Deep questions, useful things.
+</p>
+    </div>
+  </footer><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a05a8e57742f431893a7942d96ac429e"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

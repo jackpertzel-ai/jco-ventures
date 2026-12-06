@@ -43,6 +43,31 @@ announcement carries the corrected figure C caption.
 
 ## Single next action
 
+**Season 2, Week 1 published on 6 December 2026**, on Jack's word in the session. At about 18:31 he wrote: "Yep I
+want to have the pdf available on the website for people to download under the season 2 week 1 section. And also
+mention that it's available on the website in the caption." Shown the guide and the page as review copies and
+asked two things (the guide going public as it reads, with its pads-on part, his own photographs and three
+cautions; the MIT licence on the code under his name), he wrote at about 21:55: "Yep I'm happy let's make sure we
+update the site and put everything there I just need to do the reel publish and the linked in post". That is
+read as his word to publish this update; it is not a word for anything else on the site. Changed in this commit:
+a new page, `lab/season-2-week-1.html` ("How to build an ECG at home": what he built, the parts, the six steps,
+the guide, mains hum, what he got on one run, next week, the record), with four pictures from his own footage of
+6 December and a share picture (`lab/assets/s2-w1-*.jpg`); two downloads in `lab/assets/`, the guide
+(`how-to-build-an-ecg-at-home.pdf`, 14 pages) and its code (`pertzel-ecg-bench.zip`: the viewer firmware and the
+first sketch, the guide as text, credits, the licence); the Season 2 card on `lab/index.html` ("Week 1
+published", a link to the page and one to the guide, and a line under its picture saying Week 1's board is an
+ESP32-S3); the home page's "Latest from the lab" line and status words; the sitemap. The tool that writes all of
+it, the fact check of the guide, the download and the page (fail, then pass on its second recheck at 19:47) and
+the screenshots are in the lab's data folder: `content/2026-12-season2-week1/site-week-1-2026-12-06/` and
+`ecg-how-to-guide-2026-12-06/`. Checked before the push, on a local server: no sideways scroll at 375 px on the
+three changed pages; the page's pictures load and its words are in its own HTML, with no style that waits for a
+script (the same two scripts as the week pages already live); the download button takes a visible keyboard
+focus ring; every local link and both downloads answer; the outside links answer, except Wikimedia Commons (429)
+and LinkedIn (999), which refuse automated requests and are unchanged. Not checked: that mail to
+hello@jco.ventures still arrives. **Next for this page:** once he has posted the reel, its own link in place of
+the link to his Instagram profile (a small change that needs his word to push); and whatever the live check
+after this push records below.
+
 **Season 2 announced on 29 November 2026**, on Jack's word in the session: "you may as well edit the website
 and update the website as well, to sort of announce season 2". Changed in this commit: the lab's front page
 (`lab/index.html`) has a Season 2 card above the Season 1 card ("Can I build a watch's heart sensors from
