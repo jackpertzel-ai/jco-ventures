@@ -64,9 +64,11 @@ three changed pages; the page's pictures load and its words are in its own HTML,
 script (the same two scripts as the week pages already live); the download button takes a visible keyboard
 focus ring; every local link and both downloads answer; the outside links answer, except Wikimedia Commons (429)
 and LinkedIn (999), which refuse automated requests and are unchanged. Not checked: that mail to
-hello@jco.ventures still arrives. **Next for this page:** once he has posted the reel, its own link in place of
-the link to his Instagram profile (a small change that needs his word to push). Until then the page's "Watch on
-Instagram" button opens his profile, not the reel.
+hello@jco.ventures still arrives. **The reel's own link, 10 December 2026:** Jack posted the reel and sent its link
+with "yep commit and push" (his answer to being asked for the link and his word to put it on the page). The
+page's "Watch on Instagram" button now opens `https://www.instagram.com/reel/Dgm3by7pjLF/` (his link without its
+`?jplx=` sharing tag, which marks who shared it); the header's "Follow the build" button still opens his profile.
+That address answered 200 with a video page before the push. Nothing else on the site changed.
 
 **Live, and checked on the live domain, on 6 December 2026 (Melbourne time).** Commit `f106c6c` was pushed to
 `main` at 22:00. Pages run 47641482053 failed twice inside GitHub's own deploy step ("Deployment failed, try again
