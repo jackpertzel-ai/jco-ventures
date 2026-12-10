@@ -68,6 +68,15 @@ and draft the GitHub profile for his review; it is not a word to push `main`. Do
 - Checked on a local server: no sideways scroll on 13 pages at 320, 375, 768, 1024 and 1280 px; every page's main
   text present with JavaScript off; 48 internal targets answer and every in-page anchor exists; no console errors;
   the new outside links answer (Zenodo refuses scripts but both records open in a browser; LinkedIn 999 as before).
+- An independent fresh-context fact check of the visible text (8d01756 against the proposed pages) found one MUST
+  FIX: the Build the ECG card left out Week 1's limit sentence (pads-on never run from a power bank; the electrical
+  safety check outstanding; only Jack's board tried). It also found five SHOULD FIX: the undated "not run outside
+  the lab", the Zenodo wording, present-tense lines on Season 1's pages and the Season 2 page's "this week". All
+  six were fixed in `40b462d`. Its recheck of that commit: all six resolved, MUST FIX 0. Its one new note was that
+  "the guide still says the Mac is unverified" is a present-tense claim about the repository. The repository's front
+  page was checked at 15:01 and still says "execution on a physical Mac is not yet verified".
+- Still Jack's: the screenshots and the GitHub profile draft (sent 14:58), when to re-add the Pages custom domain for
+  the `www` certificate, and the word to push `main`.
 
 **Season 2, Week 1 published on 6 December 2026**, on Jack's word in the session. At about 18:31 he wrote: "Yep I
 want to have the pdf available on the website for people to download under the season 2 week 1 section. And also
