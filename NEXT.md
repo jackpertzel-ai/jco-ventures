@@ -43,7 +43,19 @@ announcement carries the corrected figure C caption.
 
 ## Single next action
 
-**Option B, built locally on 10 December 2026; publishing waits for Jack's word.** That morning a UX audit of every
+**Option B, published on 10 December 2026 at 15:09 on Jack's word** ("Yep looks good and publish", his answer to
+the screenshots, the GitHub draft and "say publish when you're happy"). `git push origin site/ux-option-b:main`
+took main from `8d01756` to `0fb2c44`; Pages run 48469842058 passed first time. Checked on the live domain after:
+13 pages, the four stylesheets and the sitemap answer 200 and are byte for byte the commit; a wrong address
+(`/lab/season-3/`) answers 404 with `404.html`; `/NEXT.md`, `/AGENTS.md` and the `workflow/` script answer 404; in a
+browser at 375 and 1280 px no sideways scroll, the footer links, the Try it yourself cards and the new menu shortcuts
+present; `http://www.` answers 301 to the apex. On GitHub, on the same word: the profile README rewritten to the
+approved draft (`jackpertzel-ai/jackpertzel-ai` commit `ceff974`), which now shows on the profile logged out (the
+old one never did); `ecg-reproduction` pinned; its website field set to `https://jco.ventures/lab/#try-it-yourself`.
+Not done: re-adding the Pages custom domain for a `www` certificate (asked, not answered); the profile bio still
+reads as in August. Not yet done by a person: Jack opening the pages on his phone.
+
+Earlier the same day (kept as the record of the build): that morning a UX audit of every
 page (private page: https://claude.ai/artifact/HinG4Tj69zMgHJKZVGsYMj) found the lab filing finished Season 1 as
 current, the starter pack linked only inside Weeks 5 and 6, no footer links anywhere, `www.jco.ventures` missing and
 GitHub's generic 404. Jack chose option B: "Yep, go ahead with option B, and yeah, we can do if you can do the
@@ -75,8 +87,8 @@ and draft the GitHub profile for his review; it is not a word to push `main`. Do
   six were fixed in `40b462d`. Its recheck of that commit: all six resolved, MUST FIX 0. Its one new note was that
   "the guide still says the Mac is unverified" is a present-tense claim about the repository. The repository's front
   page was checked at 15:01 and still says "execution on a physical Mac is not yet verified".
-- Still Jack's: the screenshots and the GitHub profile draft (sent 14:58), when to re-add the Pages custom domain for
-  the `www` certificate, and the word to push `main`.
+- Still Jack's after publication: when, or whether, to re-add the Pages custom domain so GitHub issues a `www`
+  certificate (it can mean up to an hour of certificate warnings on the whole site), and the profile bio.
 
 **Season 2, Week 1 published on 6 December 2026**, on Jack's word in the session. At about 18:31 he wrote: "Yep I
 want to have the pdf available on the website for people to download under the season 2 week 1 section. And also
@@ -313,10 +325,11 @@ label counts explicit. Future research updates need their own evidence and publi
 
 10 December 2026: Jack chose option B of the UX audit ("Yep, go ahead with option B ..."; quoted in full under
 Single next action) and gave permission for the Cloudflare `www` record. Approved: building option B on a branch,
-the one `www` DNS record (done), and a GitHub profile draft for him to read. Not approved yet: pushing `main`
-(publishing), removing and re-adding the Pages custom domain, and any change on GitHub under his name. Option B
-changes copy that was protected on 18 October (menu labels, the header button, Season 1 status lines, the hero's
-email line) and `deploy.yml` (one file name); he sees those before publishing.
+the one `www` DNS record (done), and a GitHub profile draft for him to read. Option B changes copy that was
+protected on 18 October (menu labels, the header button, Season 1 status lines, the hero's email line) and
+`deploy.yml` (one file name); he was told before publishing. At 15:08 he wrote "Yep looks good and publish": used
+for pushing `main` (`0fb2c44`), the profile README, the pin and the starter pack's website field. Still not
+approved: removing and re-adding the Pages custom domain, and any other change under his name.
 
 Extended 28 October: local prototype authoring and browser review of the agreed ECG corrections,
 introductory reader journey, optional wired electrode illustration, clear result figures, source
