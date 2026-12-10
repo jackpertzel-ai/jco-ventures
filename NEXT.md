@@ -87,8 +87,20 @@ and draft the GitHub profile for his review; it is not a word to push `main`. Do
   six were fixed in `40b462d`. Its recheck of that commit: all six resolved, MUST FIX 0. Its one new note was that
   "the guide still says the Mac is unverified" is a present-tense claim about the repository. The repository's front
   page was checked at 15:01 and still says "execution on a physical Mac is not yet verified".
-- Still Jack's after publication: when, or whether, to re-add the Pages custom domain so GitHub issues a `www`
-  certificate (it can mean up to an hour of certificate warnings on the whole site), and the profile bio.
+- `www`, fixed at about 16:05 on Jack's words. To "re-add the domain in GitHub now, tonight, or wait?" he wrote "Yep
+  go for it". The Pages custom domain was re-saved (15:23), then removed and re-added within a second (15:26).
+  The site kept answering throughout, but in ten minutes GitHub issued no certificate covering `www`. To the
+  recommended alternative he wrote "Yep Go with the recommended". So in Cloudflare (his signed-in browser):
+  - a Single Redirect rule "www.jco.ventures to jco.ventures": `http*://www.jco.ventures/*` to
+    `https://jco.ventures/${2}`, 301, query string kept;
+  - the `www` CNAME switched to Proxied. The apex A records stay DNS only. Cloudflare's Universal certificate
+    (`jco.ventures`, `*.jco.ventures`, active to 2027-03-01) now serves `www`.
+
+  Checked at 16:10: `https://www.jco.ventures/lab/season-2/?from=test` answers 301 to
+  `https://jco.ventures/lab/season-2/?from=test` with a valid certificate; `http://www.` answers 301 to the apex
+  https page; `https://jco.ventures/` answers 200. Keep in mind: `www` traffic now passes through Cloudflare and
+  never reaches GitHub. Undoing it means removing the rule and setting the record back to DNS only.
+- Still Jack's after publication: the profile bio.
 
 **Season 2, Week 1 published on 6 December 2026**, on Jack's word in the session. At about 18:31 he wrote: "Yep I
 want to have the pdf available on the website for people to download under the season 2 week 1 section. And also
