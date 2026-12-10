@@ -43,6 +43,32 @@ announcement carries the corrected figure C caption.
 
 ## Single next action
 
+**Option B, built locally on 10 December 2026; publishing waits for Jack's word.** That morning a UX audit of every
+page (private page: https://claude.ai/artifact/HinG4Tj69zMgHJKZVGsYMj) found the lab filing finished Season 1 as
+current, the starter pack linked only inside Weeks 5 and 6, no footer links anywhere, `www.jco.ventures` missing and
+GitHub's generic 404. Jack chose option B: "Yep, go ahead with option B, and yeah, we can do if you can do the
+Cloudflare change yourself, I'll give you permission. If you can do the GitHub draft, and then I can look at it, and
+then we also do that too." Read as: build option B (audit fixes 1-3 and 5-13), add the `www` record in Cloudflare,
+and draft the GitHub profile for his review; it is not a word to push `main`. Done so far:
+- Cloudflare, about 14:45: `www` CNAME `jackpertzel-ai.github.io`, DNS only (Jack signed in; the record was added in his
+  browser session). `http://www.jco.ventures/...` now answers 301 to `https://jco.ventures/...`. GitHub's certificate
+  still covers only `jco.ventures`, so `https://www.` shows a certificate error until GitHub issues one for www; the
+  documented remedy is removing and re-adding the custom domain in Pages settings, which is Jack's call.
+- Branch `site/ux-option-b` (no upstream, so a bare push cannot publish): every change is made by
+  `workflow/ux-option-b-2026-12-10/apply_option_b.py` from commit `8d01756`, each edit finding its old text exactly
+  once, with tag balance unchanged on every page. The Lab page is now Now (Season 2 with its weeks), Try it yourself
+  (the ECG guide and code; the Season 1 starter pack with its Zenodo copies) and Finished (Season 1 with all six
+  weeks); a new Season 2 page `lab/season-2/`; Season 1's project page and journal say finished; Weeks 5 and 6
+  link the starter pack from the top (audit fix 12, an "In short" box, was built and then dropped: each report
+  already opens with a plain summary, and the box repeated it in denser words); footer links on every page; the phone menu's lab
+  shortcuts point at Season 2, Try it yourself and Season 1; "Get in touch" is the lab pages' header button; the home
+  page's field index rows are links and the latest line has a picture and a button; no text below 12 px; a
+  `404.html`, which needs `404.html` added to the deploy copy list (done in `deploy.yml`, a protected file: flag it
+  when asking to publish).
+- Checked on a local server: no sideways scroll on 13 pages at 320, 375, 768, 1024 and 1280 px; every page's main
+  text present with JavaScript off; 48 internal targets answer and every in-page anchor exists; no console errors;
+  the new outside links answer (Zenodo refuses scripts but both records open in a browser; LinkedIn 999 as before).
+
 **Season 2, Week 1 published on 6 December 2026**, on Jack's word in the session. At about 18:31 he wrote: "Yep I
 want to have the pdf available on the website for people to download under the season 2 week 1 section. And also
 mention that it's available on the website in the caption." Shown the guide and the page as review copies and
@@ -275,6 +301,13 @@ label counts explicit. Future research updates need their own evidence and publi
   to their full-size PNGs.
 
 ## Current approval boundary
+
+10 December 2026: Jack chose option B of the UX audit ("Yep, go ahead with option B ..."; quoted in full under
+Single next action) and gave permission for the Cloudflare `www` record. Approved: building option B on a branch,
+the one `www` DNS record (done), and a GitHub profile draft for him to read. Not approved yet: pushing `main`
+(publishing), removing and re-adding the Pages custom domain, and any change on GitHub under his name. Option B
+changes copy that was protected on 18 October (menu labels, the header button, Season 1 status lines, the hero's
+email line) and `deploy.yml` (one file name); he sees those before publishing.
 
 Extended 28 October: local prototype authoring and browser review of the agreed ECG corrections,
 introductory reader journey, optional wired electrode illustration, clear result figures, source

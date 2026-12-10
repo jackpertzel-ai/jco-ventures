@@ -319,3 +319,61 @@ a:focus-visible,summary:focus-visible{outline:3px solid #3f649c;outline-offset:4
 .legacy-project-links a:target { display: block; margin: 24px auto; padding: 18px;
   max-width: 720px; border: 1px solid var(--line); background: var(--paper-bright); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Option B, 10 December 2026: footer links, season week lists, the try-it-yourself cards, the Season 2 page, the not-found page. */
+.footer-links { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 0 0 18px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-family: var(--mono); font-size: 13px; letter-spacing: .03em; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.footer-links a:first-child { font-weight: 600; }
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--cobalt); text-decoration-color: currentColor; }
+.lab-band { margin-top: 64px; }
+.season-weeks { list-style: none; margin: 20px 0 24px; padding: 0; border-top: 1px solid var(--line); }
+.season-weeks li { border-bottom: 1px solid var(--line); }
+.season-weeks a, .season-weeks .row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 2px 14px; align-items: baseline; min-height: 44px; padding: 11px 0; color: var(--ink); text-decoration: none; }
+.season-weeks .wk { font: 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.season-weeks .t { font: 17px/1.4 var(--serif); }
+.season-weeks a:hover .t, .season-weeks a:focus-visible .t { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
+.season-weeks .upcoming .t { color: var(--muted); }
+.try-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.try-card { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 30px; border: 1px solid var(--line); background: var(--paper-bright); }
+.try-card h3 { margin: 0; font: 30px/1.15 var(--serif); }
+.try-card p { margin: 0; font: 17px/1.6 var(--sans); }
+.try-card .report-scope { font-size: 15px; color: var(--muted); }
+.try-card .try-archive { font-size: 14px; color: var(--muted); }
+.try-card .flow-actions { margin-top: 4px; }
+.flow-hero .season-scope { margin-top: 18px; }
+.season-week-notes { display: grid; gap: 12px; max-width: 46em; }
+.season-week-notes p { margin: 0; font: 17px/1.6 var(--sans); }
+.season-figure { margin: 30px 0 0; max-width: 720px; }
+.season-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.season-figure figcaption { margin-top: 10px; font: 14px/1.5 var(--sans); color: var(--muted); text-transform: none; letter-spacing: 0; }
+.approach-note { font: 15px/1.6 var(--sans); color: var(--muted); }
+.notfound-links { list-style: none; margin: 8px 0 80px; padding: 0; border-top: 1px solid var(--line); max-width: 40em; }
+.notfound-links li { border-bottom: 1px solid var(--line); }
+.notfound-links a { display: flex; align-items: center; min-height: 52px; padding: 10px 0; color: var(--ink); font: 19px/1.4 var(--serif); text-decoration: none; }
+.notfound-links a:hover, .notfound-links a:focus-visible { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 560px) {
+  .season-weeks a, .season-weeks .row { grid-template-columns: 1fr; }
+  .try-card { padding: 22px; }
+  .try-card h3 { font-size: 26px; }
+}
+
+/* Option B, 10 December 2026: no text below 12px (menus 13px). Each line repeats a rule above at the new size, so removing this block restores the old sizes. */
+.eyebrow, .micro, .section-number, .status, .evidence, figcaption { font-size: 12px; }
+.nav-links a { font-size: 13px; }
+.nav-cta, .button { font-size: 12px; }
+.nav-cta { font-size: 12px; }
+.lab-reader .prototype-note { font-size: 12px; }
+.back-link { font-size: 12px; }
+.rail-actions a { font-size: 12px; }
+.mobile-quick-links a { font-size: 12px; }
+.project-status { font-size: 12px; }
+.fig-tools a { font-size: 12px; }
+.entry-meta { font-size: 12px; }
+.entry-link { font-size: 12px; }
+.electrode-card .count { font-size: 12px; }
+.review-card-label { font-size: 12px; }
+footer .k { font-size: 12px; }
+.flow-label { font-size: 12px; }
+.collection-heading span { font-size: 12px; }
+.project-meta { font-size: 12px; }
+.project-brief dt { font-size: 12px; }

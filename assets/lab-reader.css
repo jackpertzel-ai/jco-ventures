@@ -125,3 +125,16 @@
 @media (min-width:761px) and (max-width:980px) {
  .lab-reader .section-intro {margin-left:0;grid-template-columns:1fr;gap:15px;}
 }
+
+/* Option B, 10 December 2026: the starter pack link at the top of Weeks 5 and 6; larger jump links. */
+.lab-reader .top-try { margin: 16px 0 0; }
+.lab-reader .top-try a { display: inline-flex; align-items: center; min-height: 44px; font: 600 13px/1.4 var(--mono); }
+.lab-reader .reader-jump a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Option B, 10 December 2026: no text below 12px (menus 13px). Each line repeats a rule above at the new size, so removing this block restores the old sizes. */
+.lab-reader .prototype-note { font-size: 12px; }
+.lab-reader .byline { font-size: 12px; }
+.lab-reader .section-label { font-size: 12px; }
+.lab-reader .journey .n { font-size: 12px; }
+.lab-reader .timeline .phase { font-size: 12px; }
+.lab-reader .reader-jump { font-size: 13px; }

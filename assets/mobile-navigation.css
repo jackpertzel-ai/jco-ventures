@@ -45,3 +45,7 @@
   .site-header .wordmark { font-size:21px; }
   .site-header .site-menu > summary { min-width:82px; padding:10px; gap:8px; }
 }
+
+/* Option B, 10 December 2026: no text below 12px (menus 13px). Each line repeats a rule above at the new size, so removing this block restores the old sizes. */
+.site-header .site-menu-kicker, .site-header .site-menu-location { font-size: 12px; }
+.site-header .site-menu-contact { font-size: 12px; }

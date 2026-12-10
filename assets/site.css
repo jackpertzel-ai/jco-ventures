@@ -854,3 +854,45 @@ figcaption {
   .week-navigation .week-nav-item { padding:18px; }
   .week-navigation .week-nav-boundary { padding:14px 18px; }
 }
+
+/* Option B, 10 December 2026: footer links, tappable field index, the richer latest line, the hero's address. */
+.footer-links { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 0 0 18px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-family: var(--mono); font-size: 13px; letter-spacing: .03em; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.footer-links a:first-child { font-weight: 600; }
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--cobalt); text-decoration-color: currentColor; }
+.index-row { position: relative; }
+.index-link { color: inherit; text-decoration: none; }
+.index-link::after { content: ""; position: absolute; inset: 0; }
+.index-arrow { display: inline-block; margin-left: .45em; color: var(--gold); font-family: var(--mono); font-size: .62em; vertical-align: .2em; }
+.index-row:hover .index-link, .index-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.index-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.hero-email { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+.hero-email a { color: var(--ink); text-underline-offset: 3px; }
+.lab-latest-rich { grid-template-columns: 132px minmax(0, 1fr) auto; gap: 24px; padding: 14px 0; }
+.lab-latest-img { display: block; width: 132px; height: 92px; object-fit: cover; border: 1px solid var(--line); }
+.lab-latest-text { display: grid; gap: 5px; min-width: 0; }
+.lab-latest-text > .micro { color: var(--muted); }
+.lab-latest-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.lab-latest-rich:hover .lab-latest-cta, .lab-latest-rich:focus-visible .lab-latest-cta { background: var(--ink); color: var(--paper); }
+.social-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 720px) {
+  .lab-latest-rich { grid-template-columns: 96px minmax(0, 1fr); gap: 10px 14px; }
+  .lab-latest-img { width: 96px; height: 72px; }
+  .lab-latest-cta { grid-column: 1 / -1; }
+}
+
+/* Option B, 10 December 2026: no text below 12px (menus 13px). Each line repeats a rule above at the new size, so removing this block restores the old sizes. */
+.eyebrow, .micro, .section-number, .status, .evidence, figcaption { font-size: 12px; }
+.nav-links a { font-size: 13px; }
+.nav-cta, .button { font-size: 12px; }
+.index-group { font-size: 12px; }
+.index-state { font-size: 12px; }
+.chapter-label, .chapter-note { font-size: 12px; }
+.card-link { font-size: 12px; }
+.social-links a { font-size: 12px; }
+.reply-note { font-size: 13px; }
+.footer-cell .k { font-size: 12px; }
+.footer-cell .v { font-size: 13px; }
+.nav-cta { font-size: 12px; }
+.figure-data summary { font-size: 12px; }
+.week-navigation .week-nav-label { font-size: 12px; }
