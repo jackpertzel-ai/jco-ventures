@@ -43,8 +43,16 @@ announcement carries the corrected figure C caption.
 
 ## Single next action
 
-**Season 2, Week 2, drafted on 16 December 2026 on the branch `site/s2-week-2`, not pushed: it waits for Jack's word
-on the screenshots.** He asked, after posting the Week 2 reel: "update the website to show what happened this week
+**Season 2, Week 2, published on 16 December 2026 at 16:36 on Jack's word** ("Yep go and publish", his answer to the
+screenshots). `git push origin site/s2-week-2:main` took main from `f0fd249` to `a01d4c9`; Pages run 49727821169
+passed first time. Checked on the live domain after: the new page, its five images, the home page, `/lab/`,
+`/lab/season-2/`, Week 1 and the sitemap answer 200 and are byte for byte the commit; `/NEXT.md` answers 404; in a
+browser at 375 and 1280 px the home page, the Season 2 page and the Week 2 page have no sideways scroll and no broken
+image, and the first two link to Week 2. Not checked: the email route (this deploy changed no DNS or mail setting);
+Jack opening the pages on his phone. The paragraph below is the draft's record, kept as written.
+
+**Drafted on 16 December 2026 on the branch `site/s2-week-2`, for Jack's word on the screenshots.** He asked, after
+posting the Week 2 reel: "update the website to show what happened this week
 ... Show me What you're thinking about doing with adjustments to the website ... Send me screenshots." New page
 `lab/season-2-week-2.html` ("The optical heart sensor that didn’t work (yet)": what he tried, how it should work, the
 housing, what happened, next week, the record; four photos from his own footage, no simulated signal, nothing about
