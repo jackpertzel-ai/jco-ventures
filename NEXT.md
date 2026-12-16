@@ -43,6 +43,18 @@ announcement carries the corrected figure C caption.
 
 ## Single next action
 
+**Season 2, Week 2, drafted on 16 December 2026 on the branch `site/s2-week-2`, not pushed: it waits for Jack's word
+on the screenshots.** He asked, after posting the Week 2 reel: "update the website to show what happened this week
+... Show me What you're thinking about doing with adjustments to the website ... Send me screenshots." New page
+`lab/season-2-week-2.html` ("The optical heart sensor that didn’t work (yet)": what he tried, how it should work, the
+housing, what happened, next week, the record; four photos from his own footage, no simulated signal, nothing about
+power) with five images in `lab/assets/s2-w2-*.jpg`; the Season 2 page, the lab page's Season 2 card and the home
+page's latest line point at it; Week 1 links forward to it; the sitemap lists it. Checked locally (Playwright with
+the headless Chrome, `python3 -m http.server`): the five pages have no sideways scroll at 375, 390 and 1280 px, no
+broken image, and their content without JavaScript. The page's facts rest on the lab's records (the reel item's
+`sources-cut2.json` in `PERTZEL_LAB_DATA`; the scripts that wrote the page and the links are in that item's
+`_work/site-week2/`). On his word: `git push origin site/s2-week-2:main`, then the live checks.
+
 **Option B, published on 10 December 2026 at 15:09 on Jack's word** ("Yep looks good and publish", his answer to
 the screenshots, the GitHub draft and "say publish when you're happy"). `git push origin site/ux-option-b:main`
 took main from `8d01756` to `0fb2c44`; Pages run 48469842058 passed first time. Checked on the live domain after:
