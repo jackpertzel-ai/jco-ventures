@@ -49,7 +49,7 @@ passed first time. Checked on the live domain after: the new page, its five imag
 `/lab/season-2/`, Week 1 and the sitemap answer 200 and are byte for byte the commit; `/NEXT.md` answers 404; in a
 browser at 375 and 1280 px the home page, the Season 2 page and the Week 2 page have no sideways scroll and no broken
 image, and the first two link to Week 2. Not checked: the email route (this deploy changed no DNS or mail setting);
-Jack opening the pages on his phone. The paragraph below is the draft's record, kept as written.
+Jack opening the pages on his phone. The paragraph below is the draft's record; only its opening words changed (they read "drafted ... not pushed: it waits for Jack's word on the screenshots").
 
 **Drafted on 16 December 2026 on the branch `site/s2-week-2`, for Jack's word on the screenshots.** He asked, after
 posting the Week 2 reel: "update the website to show what happened this week
