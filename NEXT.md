@@ -43,6 +43,32 @@ announcement carries the corrected figure C caption.
 
 ## Single next action
 
+**Round 2, built on 18 December 2026; publishing waits for Jack's word.** Asked on 10 December what else would
+help people reach out, understand the work and find their way, he chose five of seven suggestions on 18 December:
+"Yep, I'd go ahead and do 2, 3. And 5 right now. And then the trim, you may as well do 6 as well. And do 7 if it's
+not already there." The script `workflow/engagement-round-2-2026-12-18/apply_round2.py` builds the round from
+`9492987` on branch `site/engagement-round-2` (no upstream). It adds:
+- (2) a "Now" line under the home headline pointing at the Season 2 page;
+- (3) a "Work with me" box at the end of every lab week ("Through J & Co, I take on a few paid projects in
+  measurement and sensing ..."), and a Work with me section and tab on the Lab page;
+- (5) "Get each new week by email" (Substack) on the Lab page, the Season 2 page and every week's closing links;
+- (6) on phones, the home page's repeated top strip hidden, and the field index without its one-line
+  descriptions and with tighter rows: 778 px down to 565 px; the latest line moves up 244 px;
+- (7) links to `github.com/jackpertzel-ai/pertzel-ecg-bench` from the Try it yourself card, the Season 2 page and
+  Week 1's guide section.
+- Also: the home page's three "Season 2 · Week 1" labels (stale since Week 2) now read "Season 2 · Under way".
+
+Checked on a local server: no sideways scroll on 14 pages at 320, 375, 768, 1024 and 1280 px; content present
+without JavaScript; 53 internal targets and every anchor answer; no console errors.
+
+Open:
+- The GitHub repository does not exist yet. Creating it (`gh repo create ... --public --push`, from the published
+  zip's files with a README.md in place of README.txt, in the session scratchpad) was denied by the session's
+  permission mode on 18 December. Do not publish the site's GitHub links before the repository exists.
+- Substack has only three 2025 essays. The email-follow link is only true once the weeks are posted there; drafts of
+  Weeks 1 and 2, taken from the pages, went to Jack. Posting them emails his subscribers, so it is his action or his
+  explicit word.
+
 **Season 2, Week 2, published on 16 December 2026 at 16:36 on Jack's word** ("Yep go and publish", his answer to the
 screenshots). `git push origin site/s2-week-2:main` took main from `f0fd249` to `a01d4c9`; Pages run 49727821169
 passed first time. Checked on the live domain after: the new page, its five images, the home page, `/lab/`,
@@ -354,6 +380,11 @@ label counts explicit. Future research updates need their own evidence and publi
   to their full-size PNGs.
 
 ## Current approval boundary
+
+18 December 2026: Jack chose suggestions 2, 3, 5, 6 and 7 (quoted under Single next action). Approved: building
+them, and creating the public `pertzel-ecg-bench` repository from the published Week 1 code (blocked so far by the
+session's permission mode). Not approved yet: pushing `main` with round 2, posting to Substack, and pinning or
+mentioning the new repository on his GitHub profile.
 
 10 December 2026: Jack chose option B of the UX audit ("Yep, go ahead with option B ..."; quoted in full under
 Single next action) and gave permission for the Cloudflare `www` record. Approved: building option B on a branch,

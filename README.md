@@ -13,7 +13,12 @@ page GitHub serves for a wrong address; it uses absolute paths and is in the dep
 When a Season 2 week is published, also update: its row in the weeks lists on `/lab/` and
 `/lab/season-2/` (the next week's row is plain text until it exists); the home page's "Latest from
 the lab" link (its picture, title, date and button); and the Try it yourself cards if the week
-ships a guide or code.
+ships a guide or code. The home page's "Now" line and its "Season 2 · Under way" labels point at the
+season, not a week, so they need no change. A new week page copies, from the last one, the "Work with
+me" box placed just before `.week-navigation` and the "Get each new week by email" link at the end of
+`.article-end`; post the week to Substack too, or that link promises something untrue. Week 1's code
+is also on GitHub (`jackpertzel-ai/pertzel-ecg-bench`), linked from the Try it yourself card, the
+Season 2 page and Week 1.
 `NEXT.md` records what is local, published, approved and next; the current prototype branch is
 not automatically published.
 

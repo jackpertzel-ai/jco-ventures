@@ -377,3 +377,10 @@ footer .k { font-size: 12px; }
 .collection-heading span { font-size: 12px; }
 .project-meta { font-size: 12px; }
 .project-brief dt { font-size: 12px; }
+
+/* Round 2, 18 December 2026: the follow line under Season 2 and the work-with-me band on the Lab page. */
+.follow-line { margin: 18px 0 0; color: var(--muted); font: 16px/1.6 var(--sans); }
+.follow-line a { color: var(--ink); text-underline-offset: 3px; }
+.work-card-plain { max-width: 46em; padding: 28px 30px; border: 1px solid var(--ink); background: var(--paper-bright); }
+.work-card-plain p { margin: 0 0 16px; font: 18px/1.6 var(--sans); }
+@media (max-width: 560px) { .work-card-plain { padding: 22px; } }
