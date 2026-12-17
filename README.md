@@ -11,12 +11,14 @@ Season 2's page is `/lab/season-2/`. Existing dated posts retain their original 
 page GitHub serves for a wrong address; it uses absolute paths and is in the deploy copy list.
 
 When a Season 2 week is published, also update: its row in the weeks lists on `/lab/` and
-`/lab/season-2/` (the next week's row is plain text until it exists); the home page's "Latest from
-the lab" link (its picture, title, date and button); and the Try it yourself cards if the week
-ships a guide or code. The home page's "Now" line and its "Season 2 · Under way" labels point at the
-season, not a week, so they need no change. A new week page copies, from the last one, the "Work with
-me" box placed just before `.week-navigation` and the "Get each new week by email" link at the end of
-`.article-end`; post the week to Substack too, or that link promises something untrue. Week 1's code
+`/lab/season-2/` (the next week's row is plain text until it exists); the home page's "Now" row (its
+link and its "Latest: Week N, ..." line; the older "Latest from the lab" strip was removed on 18 December
+because the Now row does its job); the "Read Week N" button in the Lab page's Season 2 card; and the
+Try it yourself cards if the week ships a guide or code. The "Season 2 · Under way" labels need no
+change. A new week page copies, from the last one, the "Work with me" panel placed just before
+`.week-navigation` and the closing links in `.article-end` (overview, then "Get each new week by
+email"; the panel's button is the page end's one email action). Post the week to Substack too, or the
+email link promises something untrue. Week 1's code
 is also on GitHub (`jackpertzel-ai/pertzel-ecg-bench`), linked from the Try it yourself card, the
 Season 2 page and Week 1.
 `NEXT.md` records what is local, published, approved and next; the current prototype branch is

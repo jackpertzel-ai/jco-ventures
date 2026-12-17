@@ -48,15 +48,33 @@ help people reach out, understand the work and find their way, he chose five of 
 "Yep, I'd go ahead and do 2, 3. And 5 right now. And then the trim, you may as well do 6 as well. And do 7 if it's
 not already there." The script `workflow/engagement-round-2-2026-12-18/apply_round2.py` builds the round from
 `9492987` on branch `site/engagement-round-2` (no upstream). It adds:
-- (2) a "Now" line under the home headline pointing at the Season 2 page;
+- (2) a "Now" row under the home headline naming the season and its latest week;
 - (3) a "Work with me" box at the end of every lab week ("Through J & Co, I take on a few paid projects in
   measurement and sensing ..."), and a Work with me section and tab on the Lab page;
 - (5) "Get each new week by email" (Substack) on the Lab page, the Season 2 page and every week's closing links;
 - (6) on phones, the home page's repeated top strip hidden, and the field index without its one-line
-  descriptions and with tighter rows: 778 px down to 565 px; the latest line moves up 244 px;
+  descriptions and with tighter rows (final figures below);
 - (7) links to `github.com/jackpertzel-ai/pertzel-ecg-bench` from the Try it yourself card, the Season 2 page and
   Week 1's guide section.
 - Also: the home page's three "Season 2 · Week 1" labels (stale since Week 2) now read "Season 2 · Under way".
+- Design pass the same day, on "Take your time, do it right, make sure the design and the UX and the UI is really
+  clean", then a fresh-context design review. The review found 2 MUST FIX (the Lab page's Work with me card lined up
+  with nothing; new phone links under 44 px), 5 SHOULD FIX and 4 NICE TO HAVE; all were addressed except that
+  Instagram and email stay as two follow channels. Final shape:
+  - The closing panel copies the panel each week opens with, value for value (its text is a span, so the
+    announcement page's own paragraph rule cannot reach it).
+  - Each page end has one email action: "Write to the lab" gave way to the panel's button, and the end links are
+    the overview and "Get each new week by email".
+  - The Now row names the season and its latest week ("Latest: Week 2, ..."), and links to that week. The older
+    "Latest from the lab" strip is removed, because it said the same thing lower down.
+  - No block has more than two buttons. Secondary links (GitHub, what has been checked; follow along: Instagram,
+    email) sit in text-link rows 44 px tall.
+  - The Lab page's Work with me is a full-width Try-it-yourself card.
+  - On phones: the dark top strip is hidden on every page, there is less space above the headline, and the field
+    index header is tighter.
+
+  Measured at 375 px: the Now row and the first hero button are on the first screen; the field index is 555 px
+  (was 778). All new tap targets are 44 px or more. The Now row's keyboard focus ring is the site's 3 px gold.
 
 Checked on a local server: no sideways scroll on 14 pages at 320, 375, 768, 1024 and 1280 px; content present
 without JavaScript; 53 internal targets and every anchor answer; no console errors.

@@ -378,9 +378,16 @@ footer .k { font-size: 12px; }
 .project-meta { font-size: 12px; }
 .project-brief dt { font-size: 12px; }
 
-/* Round 2, 18 December 2026: the follow line under Season 2 and the work-with-me band on the Lab page. */
-.follow-line { margin: 18px 0 0; color: var(--muted); font: 16px/1.6 var(--sans); }
-.follow-line a { color: var(--ink); text-underline-offset: 3px; }
-.work-card-plain { max-width: 46em; padding: 28px 30px; border: 1px solid var(--ink); background: var(--paper-bright); }
-.work-card-plain p { margin: 0 0 16px; font: 18px/1.6 var(--sans); }
-@media (max-width: 560px) { .work-card-plain { padding: 22px; } }
+/* Round 2, 18 December 2026: text-link rows under card buttons (follow along; GitHub and what has been checked),
+   and no top strip on phones, as on every other page. */
+.text-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; margin-top: -6px; }
+.text-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 15px/1.4 var(--sans); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.text-links a:hover, .text-links a:focus-visible { color: var(--cobalt); text-decoration-color: currentColor; }
+.follow-links span { color: var(--muted); font: 600 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.project-feature .follow-links { margin-top: -10px; }
+.try-card .flow-actions { margin-bottom: 0; }
+@media (max-width: 720px) { .masthead-strip { display: none; } }
+@media (max-width: 560px) {
+  .follow-links { flex-direction: column; align-items: flex-start; }
+  .follow-links span { margin-top: 10px; }
+}
