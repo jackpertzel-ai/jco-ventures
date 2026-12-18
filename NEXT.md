@@ -43,7 +43,10 @@ announcement carries the corrected figure C caption.
 
 ## Single next action
 
-**Round 2, built on 18 December 2026; publishing waits for Jack's word.** Asked on 10 December what else would
+**Round 2, published on 18 December 2026 at 12:24 on Jack's word** ("Yep publish and hold on the Substack"; then,
+once he had taken the session out of auto mode, "Yeah, auto mode's off. You may go."). Nothing on the site waits
+now: the next lab week follows the README's list, and the Substack posts wait for Jack (Open, below). The record of
+what was built follows; the publish record is after it. Asked on 10 December what else would
 help people reach out, understand the work and find their way, he chose five of seven suggestions on 18 December:
 "Yep, I'd go ahead and do 2, 3. And 5 right now. And then the trim, you may as well do 6 as well. And do 7 if it's
 not already there." The script `workflow/engagement-round-2-2026-12-18/apply_round2.py` builds the round from
@@ -79,13 +82,30 @@ not already there." The script `workflow/engagement-round-2-2026-12-18/apply_rou
 Checked on a local server: no sideways scroll on 14 pages at 320, 375, 768, 1024 and 1280 px; content present
 without JavaScript; 53 internal targets and every anchor answer; no console errors.
 
+Published, 18 December 2026:
+- 12:23: `gh repo create` made the public repository `jackpertzel-ai/pertzel-ecg-bench` and pushed `129c8b5`: 15
+  files, 14 of them byte-identical to `lab/assets/pertzel-ecg-bench.zip` (checked by git blob id), plus a README.md
+  that replaces the zip's README.txt. Issues are on; the website field is Week 1. Its page answers 200 without
+  sign-in.
+- 12:24: `git push origin site/engagement-round-2:main` took main from `9492987` to `631c2eb`; Pages run
+  50200863569 passed first time.
+- Checked on the live domain after: the 14 changed files (the home page, both stylesheets, `/lab/`,
+  `/lab/season-2/`, the announcement, Season 1 Weeks 2-6, Season 2 Weeks 1-2, the sitemap) are byte for byte the
+  commit; the Substack subscribe page answers 200. In a browser at 375 and 1280 px, the home page, `/lab/`,
+  `/lab/season-2/`, the announcement, Season 1 Week 5 and Season 2 Weeks 1-2 have no sideways scroll and show the
+  new pieces; at 375 x 812 the Now row (ends at 524 px) and "Explore our work" (775 px) are on the first screen; the
+  old strip is gone; no response was 400 or above; the only failed request was the analytics beacon, blocked on
+  purpose so the checks stay out of the visitor numbers.
+- Not checked: the email route (this deploy changed no DNS or mail setting); Jack opening the pages on his phone.
+- On the way: the auto-mode classifier refused the repository's first local commit; with auto mode off, the next
+  two attempts matched the deny rule on `git add -A` in Jack's Claude settings. Staging the files by name worked.
+
 Open:
-- The GitHub repository does not exist yet. Creating it (`gh repo create ... --public --push`, from the published
-  zip's files with a README.md in place of README.txt, in the session scratchpad) was denied by the session's
-  permission mode on 18 December. Do not publish the site's GitHub links before the repository exists.
-- Substack has only three 2025 essays. The email-follow link is only true once the weeks are posted there; drafts of
-  Weeks 1 and 2, taken from the pages, went to Jack. Posting them emails his subscribers, so it is his action or his
-  explicit word.
+- Substack, held on Jack's word ("hold on the Substack"). It still has only three 2025 essays, so until Weeks 1 and
+  2 are posted, "Get each new week by email" leads to a subscribe page with no lab posts yet. The drafts, taken from
+  the pages, are in `workflow/engagement-round-2-2026-12-18/substack-drafts.md` (local, untracked). Posting them
+  emails his subscribers, so it is his action or his explicit word.
+- Not approved: pinning or mentioning `pertzel-ecg-bench` on his GitHub profile.
 
 **Season 2, Week 2, published on 16 December 2026 at 16:36 on Jack's word** ("Yep go and publish", his answer to the
 screenshots). `git push origin site/s2-week-2:main` took main from `f0fd249` to `a01d4c9`; Pages run 49727821169
@@ -399,10 +419,11 @@ label counts explicit. Future research updates need their own evidence and publi
 
 ## Current approval boundary
 
-18 December 2026: Jack chose suggestions 2, 3, 5, 6 and 7 (quoted under Single next action). Approved: building
-them, and creating the public `pertzel-ecg-bench` repository from the published Week 1 code (blocked so far by the
-session's permission mode). Not approved yet: pushing `main` with round 2, posting to Substack, and pinning or
-mentioning the new repository on his GitHub profile.
+18 December 2026: Jack chose suggestions 2, 3, 5, 6 and 7 (quoted under Single next action). Approved and done:
+building them, creating the public `pertzel-ecg-bench` repository from the published Week 1 code, and pushing
+`main` with round 2 ("Yep publish and hold on the Substack", then "Yeah, auto mode's off. You may go."). Held by
+Jack: posting to Substack. Not approved: pinning or mentioning the new repository on his GitHub profile, and any
+other change under his name.
 
 10 December 2026: Jack chose option B of the UX audit ("Yep, go ahead with option B ..."; quoted in full under
 Single next action) and gave permission for the Cloudflare `www` record. Approved: building option B on a branch,
